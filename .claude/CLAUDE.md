@@ -138,46 +138,20 @@ The user will answer "yes, translate now" (run the skill, commit, then push) or 
 
 Skills use `uv run` (Python) and `pnpm dlx` (JS CLI tools). See guidelines above when creating/modifying scripts.
 
-## PaperMod Template Overrides (pendiente de limpieza)
+## Hugo y PaperMod
 
-Hugo v0.158.0 deprecó `.Language.LanguageDirection`, `.Language.LanguageName` y `.Language.LanguageCode`.
-PaperMod (commit d376885, ago 2026, comprobado 2026-10-04) aún usa esas APIs, así que se crearon **overrides locales** con los reemplazos:
+- No hay overrides de plantillas de PaperMod: se borraron en 2026-12 al actualizar el tema, que ya incluye los cambios de la deprecación de Hugo v0.158.0. `hugo.toml` usa `locale` y `label`.
+- Los botones de compartir viven en `src/layouts/partials/extend_post_content.html`, el hook que PaperMod inserta tras el contenido del post.
+- La versión de Hugo de CI (`HUGO_VERSION` en `.github/workflows/hugo.yaml`) debe coincidir con la local (`hugo version`).
 
-| Override local | Qué se cambió |
-| --- | --- |
-| `src/layouts/_default/baseof.html` | `.Language.LanguageDirection` → `.Language.Direction` |
-| `src/layouts/_default/rss.xml` | `.Language.LanguageCode` → `.Language.Locale` + eliminados fallbacks `site.Author` |
-| `src/layouts/partials/header.html` | `.Language.LanguageName` → `.Language.Label` |
-| `src/layouts/partials/templates/opengraph.html` | `.Language.LanguageCode` → `.Language.Locale` |
-| `src/layouts/partials/translation_list.html` | `.Language.LanguageName` → `.Language.Label` |
-
-También se migró `hugo.toml`: `languageCode` → `locale`, `languageName` → `label`.
-
-PaperMod usa ya el nuevo sistema de plantillas de Hugo (`layouts/_partials/`, `layouts/single.html`). Estos overrides siguen en las rutas antiguas (`_default/`, `partials/`), que Hugo sigue respetando; cuando se borren, revisar que no quede ninguno huérfano.
-
-Los botones de compartir **no** son un override: viven en `src/layouts/partials/extend_post_content.html`, el hook que PaperMod inserta tras el contenido del post.
-
-La versión de Hugo de CI (`HUGO_VERSION` en `.github/workflows/hugo.yaml`) debe coincidir con la local (`hugo version`).
-
-### Cómo comprobar si ya se pueden borrar
+### Al actualizar Hugo o PaperMod
 
 ```bash
-# 1. Actualizar PaperMod
 git submodule update --remote --merge src/themes/PaperMod
-
-# 2. Borrar los overrides
-rm src/layouts/_default/baseof.html src/layouts/_default/rss.xml
-rm src/layouts/partials/header.html src/layouts/partials/translation_list.html
-rm src/layouts/partials/templates/opengraph.html
-
-# 3. Probar el build
-cd src && hugo --logLevel debug 2>&1 | grep -i deprecated
-
-# Si no hay output → PaperMod ya incorporó los fixes, hacer commit.
-# Si sigue habiendo warnings → restaurar los overrides con: git checkout -- src/layouts/
+cd src && hugo --logLevel debug 2>&1 | rg -i 'deprecat|warn|error'
 ```
 
-**Al iniciar una sesión**: recordar al usuario que estos overrides existen y ofrecerle ejecutar la comprobación.
+Sin salida → todo limpio. Si aparecen avisos, corregirlos antes de subir `HUGO_VERSION` en CI.
 
 ## CI/CD
 
