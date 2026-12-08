@@ -160,6 +160,27 @@ Aquí viene el truco. Obsidian iOS no soporta "Open folder as vault" por restric
 Haz backup del vault en desktop antes de jugar con sincronización móvil.
 {{< /admonition >}}
 
+### Conflictos con `workspace.json`
+
+Obsidian guarda en `.obsidian/workspace.json` qué paneles y pestañas tienes abiertos, y lo reescribe cada vez que tocas la interfaz (en el móvil es `.obsidian/workspace-mobile.json`). Con Obsidian abierto en dos ordenadores, ese fichero se edita a la vez en los dos y el cliente de Nextcloud empieza a crear copias `workspace (conflicted copy AAAA-MM-DD HHMMSS).json` y a pedirte que resuelvas el conflicto. Me llegaron cuatro seguidos en una mañana; ninguna nota se vio afectada, pero es ruido.
+
+Es estado de la interfaz de cada máquina, no contenido, así que no tiene sentido sincronizarlo:
+
+- **Escritorio, en cada ordenador con el cliente de Nextcloud**: Ajustes → Avanzado → **Editar archivos ignorados** → Añadir `RUTA/AL/VAULT/.obsidian/workspace.json` y `RUTA/AL/VAULT/.obsidian/workspace-mobile.json` → marca **Permitir eliminación** → Aceptar. `RUTA/AL/VAULT` es la ruta de la bóveda dentro de la carpeta que sincroniza Nextcloud; si la bóveda es la propia raíz de la sincronización, queda `.obsidian/workspace.json`. Por ejemplo, si Nextcloud sincroniza `~/Nextcloud` y la bóveda está en `~/Nextcloud/Documentos/Obsidian/MiVault`, el patrón es `Documentos/Obsidian/MiVault/.obsidian/workspace.json`. Va desde ahí porque el cliente compara cualquier patrón con `/` contra la raíz de la carpeta sincronizada, no contra la bóveda: `.obsidian/workspace.json` a secas no sirve si la bóveda está en una subcarpeta. Poner solo `workspace.json` también funciona, pero ignora cualquier fichero con ese nombre en todo lo sincronizado. El cliente recarga la lista sin reiniciar, y cada máquina conserva su propia disposición de paneles. Sabrás que funciona cuando muevas un panel en un ordenador y el otro ya no copie la disposición.
+- **iOS con Remotely Save**: el filtro de exclusión usa expresiones regulares, no comodines. `^\.obsidian/workspace` cubre los dos ficheros.
+- **Si ya tienes una copia en conflicto**, resuélvela quedándote con la versión del servidor.
+- **Si guardas la bóveda en git**, añade `.obsidian/workspace*.json` al `.gitignore`.
+
+### Un móvil parado puede resucitar notas borradas
+
+Un iPad que llevaba semanas sin abrir Obsidian sincronizó con Remotely Save y subió al servidor 14 notas que yo había borrado o renombrado en los ordenadores. Nextcloud las repartió a todos los dispositivos. No pisó ninguna nota viva, solo añadió las viejas, pero de repente tenía duplicados y notas que creía muertas.
+
+El arreglo fue sencillo: borrarlas otra vez en el escritorio. Nextcloud propagó el borrado al servidor y, en la siguiente sincronización, Remotely Save las eliminó también del iPad.
+
+- **Antes de borrar o renombrar en serio, sincroniza todos los móviles y tablets.** Así ninguno guarda una copia vieja que luego devuelva al servidor.
+- **Si un dispositivo lleva mucho tiempo parado**, es más seguro borrar su bóveda local y volver a bajarla del servidor que sincronizarla tal cual.
+- **Si guardas la bóveda en git**, una nota resucitada aparece como fichero nuevo en una ruta que git ya vio borrada. Se detecta con `git log --no-renames --diff-filter=D --name-only`; sin `--no-renames`, los renombrados se escapan.
+
 ### WireGuard para acceso remoto
 
 WireGuard te permite conectarte a tu red de casa desde cualquier sitio. Levantas la VPN y accedes a Nextcloud como si estuvieras en el sofá. Configurarlo está fuera del scope de este post, pero es relativamente sencillo si ya tienes un servidor en casa.
@@ -293,7 +314,7 @@ frases que uso de verdad, basta con pedirlo en español:
 
 ```text
 "créame una nota sobre Git worktrees en Developer"
-→ Priv/Luis/Developer/2026/Git worktrees.md
+→ Priv/Trabajo/Developer/2026/Git worktrees.md
   con parent, tags y fecha ya correctos
 ```
 

@@ -87,7 +87,7 @@ If you have a server at home (NAS, Raspberry Pi, etc.), you can set up your own 
 ### Desktop (macOS / Windows / Linux)
 
 1. Download [Obsidian](https://obsidian.md/)
-2. **Open folder as vault** -> select your notes folder (or create a new one)
+2. **Open folder as vault** → select your notes folder (or create a new one)
 
 <div class="image-box">
   <img src="/img/posts/2026-01-24-obsidian-02.png" alt="Obsidian: open directory as vault" width="450px" />
@@ -111,11 +111,11 @@ If the folder doesn't have `.obsidian/`, it creates it automatically to store co
 
 ### iOS and Android
 
-**With Obsidian Sync**: install the app, login, done.
+**With Obsidian Sync**: install the app, log in, done.
 
 **With iCloud**: on iOS it works natively if your vault is in iCloud Drive.
 
-**With other providers**: you need the [Remotely Save](https://github.com/remotely-save/remotely-save) plugin which supports WebDAV, S3, Dropbox, OneDrive. More details in the home setup section.
+**With other providers**: you need the [Remotely Save](https://github.com/remotely-save/remotely-save) plugin, which supports WebDAV, S3, Dropbox and OneDrive. More details in the home setup section.
 
 ## Home setup: Nextcloud + WireGuard
 
@@ -135,7 +135,7 @@ This section is for tech-savvy folks who want total control. If you prefer simpl
 
 1. Install the [Nextcloud client](https://nextcloud.com/install/#install-clients)
 2. Configure your account and sync the vault folder
-3. In Obsidian: **Open folder as vault** -> the synced folder
+3. In Obsidian: **Open folder as vault** → the synced folder
 
 Verify it syncs both ways: create a test note, wait to see it on another device, delete it.
 
@@ -144,21 +144,42 @@ Verify it syncs both ways: create a test note, wait to see it on another device,
 Here's the trick. Obsidian iOS doesn't support "Open folder as vault" due to system restrictions. The solution is the **Remotely Save** plugin:
 
 1. Install Obsidian on iOS
-2. **Create a local vault** (I call it "Notes")
-3. Install the **Remotely Save** plugin (Settings -> Community Plugins)
+2. **Create a local vault** (I call it "Notas")
+3. Install the **Remotely Save** plugin (Settings → Community Plugins)
 4. Configure WebDAV:
-   - Server: `https://nextcloud.your-domain/remote.php/dav/files/USER/PATH/TO/VAULT`
-   - User: `USER`
+   - Server: `https://nextcloud.tu-dominio/remote.php/dav/files/USUARIO/RUTA/AL/VAULT`
+   - User: `USUARIO`
    - Password: `<application password>`
 5. Launch manual sync when needed
 
 {{< admonition "warn" "Security" >}}
-**Do not use your main Nextcloud password** for WebDAV. Create a specific **application password** (Settings -> Security) for this.
+**Do not use your main Nextcloud password** for WebDAV. Create a specific **application password** (Settings → Security) for this.
 {{< /admonition >}}
 
 {{< admonition "tip" "Practical tip" >}}
 Back up the vault on desktop before playing with mobile synchronization.
 {{< /admonition >}}
+
+### `workspace.json` conflicts
+
+Obsidian stores which panes and tabs you have open in `.obsidian/workspace.json`, and rewrites it every time you touch the interface (on mobile it's `.obsidian/workspace-mobile.json`). With Obsidian open on two computers, that file gets edited on both at once, and the Nextcloud client starts creating `workspace (conflicted copy YYYY-MM-DD HHMMSS).json` copies and asking you to resolve the conflict. I got four in a row one morning; no note was affected, but it's noise.
+
+It's per-machine interface state, not content, so there's no point in syncing it:
+
+- **Desktop, on every computer running the Nextcloud client**: Settings → Advanced → **Edit Ignored Files** → Add `RUTA/AL/VAULT/.obsidian/workspace.json` and `RUTA/AL/VAULT/.obsidian/workspace-mobile.json` → check **Allow Deletion** → OK. `RUTA/AL/VAULT` is the vault's path inside the folder Nextcloud syncs; if the vault is the sync root itself, it's just `.obsidian/workspace.json`. For example, if Nextcloud syncs `~/Nextcloud` and the vault lives in `~/Nextcloud/Documentos/Obsidian/MiVault`, the pattern is `Documentos/Obsidian/MiVault/.obsidian/workspace.json`. It starts there because the client matches any pattern containing `/` against the root of the synced folder, not the vault: a bare `.obsidian/workspace.json` won't do if the vault lives in a subfolder. Plain `workspace.json` also works, but it ignores every file with that name across everything you sync. The client reloads the list without a restart, and each machine keeps its own pane layout. You'll know it works when you move a pane on one computer and the other one no longer copies the layout.
+- **iOS with Remotely Save**: the exclusion filter uses regular expressions, not wildcards. `^\.obsidian/workspace` covers both files.
+- **If you already have a conflicted copy**, resolve it by keeping the server version.
+- **If you keep the vault in git**, add `.obsidian/workspace*.json` to `.gitignore`.
+
+### An idle phone can bring deleted notes back
+
+An iPad that hadn't opened Obsidian in weeks synced with Remotely Save and uploaded to the server 14 notes I had deleted or renamed on the computers. Nextcloud then handed them out to every device. It didn't overwrite any live note, it only added the old ones, but suddenly I had duplicates and notes I thought were dead.
+
+The fix was simple: delete them again on the desktop. Nextcloud propagated the deletion to the server and, on the next sync, Remotely Save removed them from the iPad too.
+
+- **Before any serious deleting or renaming, sync every phone and tablet.** That way none of them keeps an old copy it later pushes back to the server.
+- **If a device has been idle for a long time**, it's safer to delete its local vault and download it again from the server than to sync it as is.
+- **If you keep the vault in git**, a resurrected note shows up as a new file at a path git has already seen deleted. You can spot them with `git log --no-renames --diff-filter=D --name-only`; without `--no-renames`, renamed files slip through.
 
 ### WireGuard for remote access
 
@@ -171,7 +192,7 @@ Before creating 500 notes, **stop and think**. Decide your folder structure, nam
 An example structure:
 
 ```text
-Notes/
+Notas/
 ├── .obsidian/             # Obsidian config (don't touch)
 ├── .vscode/               # If you use VSCode in parallel
 ├── .claude/               # If you use Claude Code
@@ -179,13 +200,13 @@ Notes/
 └── Priv/                  # My notes, organized in pillars
     ├── Personal/
     │   ├── 00.Personal.md           # Domain MOC
-    │   ├── Home/
-    │   │   ├── 00.Home.md           # Subdomain MOC
+    │   ├── Casa/
+    │   │   ├── 00.Casa.md           # Subdomain MOC
     │   │   └── 2026/
-    │   │       ├── 00.2026.Home.md  # Year MOC
-    │   │       └── Antenna.md       # Note
+    │   │       ├── 00.2026.Casa.md  # Year MOC
+    │   │       └── Antenista.md     # Note
     │   └── :
-    ├── Work/
+    ├── Trabajo/
     │   ├── :
     └── :
 ```
@@ -198,26 +219,37 @@ The `00.*.md` files are MOCs that link to the content in that section. With the 
 
 If you edit from multiple editors, standardize indentation. I use 4 spaces:
 
-- **In Obsidian**: Settings -> Editor -> Use tabs: Off, Tab size: 4
+- **In Obsidian**: Settings → Editor → Use tabs: Off, Tab size: 4
 
 ### Linting with markdownlint
 
-To keep Markdown clean:
+To keep the Markdown clean I use `markdownlint-cli2` and `prettier`, but **without installing anything globally**. With `pnpm dlx` they're downloaded on the fly and cached:
 
 ```bash
-npm install -g markdownlint-cli2
+pnpm dlx markdownlint-cli2@0.23.2 "**/*.md"          # check
+pnpm dlx markdownlint-cli2@0.23.2 --fix "**/*.md"    # fix
 ```
 
-Create `.markdownlint.jsonc` at the root:
+Create `.markdownlint-cli2.jsonc` at the root:
 
-```json
+```jsonc
 {
-  "MD007": { "indent": 4, "start_indented": false },
-  "MD012": { "maximum": 1 }
+  "ignores": [".obsidian/**", "Templates/**"],
+  "config": {
+    "MD007": { "indent": 4, "start_indented": false },
+    "MD012": { "maximum": 1 },
+    "MD013": false
+  }
 }
 ```
 
-Run: `markdownlint-cli2-fix "**/*.md"`
+{{< admonition "warn" "Two traps that cost me time" >}}
+**Don't put `"fix": true` in the config.** That file is discovered automatically on every run and also takes precedence over `--config`, so `true` makes *any* check rewrite files, and `false` means `--fix` never works. Leave the key out: without `--fix` it reports, with `--fix` it fixes.
+
+**Pin the version.** `pnpm dlx markdownlint-cli2` without a version resolves to *latest*, so the same command ends up running different versions on each computer.
+
+**If you add `prettier`, `tabWidth` must match `MD007.indent`**, or the two tools undo each other on every pass. And turn on `embeddedLanguageFormatting: "off"`, or prettier will also reindent your YAML frontmatter.
+{{< /admonition >}}
 
 ## Using AI
 
@@ -231,39 +263,57 @@ If you have access to Claude Code, Gemini CLI, Cursor, Copilot or similar, you c
 ### Example with Claude Code
 
 ```bash
-cd ~/path/to/your/vault
+cd ~/ruta/a/tu/vault
 claude
 ```
 
 Once inside:
 
-- "*Create a note about Docker Compose in the Work folder*"
+- "*Create a note about Docker Compose in the Trabajo folder*"
 - "*Review the formatting of all notes*"
 - "*Find orphan notes without incoming links*"
 - "*Improve the writing in this note*"
 
-### CLAUDE.md + Skills
+### CLAUDE.md + rules + skills
 
-The powerful part is **teaching it your system**. I have a `CLAUDE.md` at the root that describes my structure, conventions and rules. Claude reads it automatically and acts accordingly.
+The powerful part is **teaching it your system**. Everything lives in `.claude/`, which is the only thing I edit by hand:
 
 ```text
-Notes/
-├── CLAUDE.md              # Instructions for the AI
+Notas/
 ├── .claude/
-│   ├── scripts/           # Auxiliary scripts
+│   ├── CLAUDE.md          # Main instructions (~100 lines)
+│   ├── rules/             # Rules loaded AUTOMATICALLY when certain files are touched
+│   │   ├── doc-coding.md      # how a note is written
+│   │   └── doc-frontmatter.md # frontmatter schema
+│   ├── context/           # Documentation read on demand
+│   ├── scripts/           # Shared library
 │   └── skills/            # Custom commands
-│       ├── format/        # /format - validate markdown
-│       └── orphans/       # /orphans - find orphans
+│       ├── creating-note/
+│       ├── fixing-markdown/
+│       └── finding-orphans/
+├── .codex/  AGENTS.md     # generated from .claude/
+└── .gemini/ GEMINI.md     # generated from .claude/
 ```
 
-Skills are commands you define in `SKILL.md` files. Example:
+Three layers, and the distinction matters:
+
+- **`CLAUDE.md`** is always loaded. Keep it short.
+- **`rules/`** load *on their own* when the AI opens a file that matches their pattern. That way the formatting rules only take up context when it's touching a note.
+- **`context/`** is only read when the task calls for it.
+
+Skills are commands defined in `SKILL.md` files. Since their descriptions include the phrases I actually use, I just ask in plain Spanish:
 
 ```text
-/create "Git Rebase Strategies" work
-→ Creates: Priv/Work/2026/Git Rebase Strategies.md
+"créame una nota sobre Git worktrees en Developer"
+→ Priv/Trabajo/Developer/2026/Git worktrees.md
+  with parent, tags and date already correct
 ```
 
-Agentic AI understands the context and can do tedious operations: review frontmatter, fix tags, reorganize, improve writing, validate formatting. You give it the **objective**, not the step-by-step instructions.
+What has worked best for me: having skills **call scripts** instead of describing the algorithm in prose. A script that walks the hierarchy and returns JSON is deterministic; asking the AI to walk it every time isn't. And having them **fail instead of guessing**: if the subdomain doesn't exist or the filename isn't valid on Windows, error out explaining why. A note silently filed in the wrong place is worse than an error.
+
+### One `.claude/`, several assistants
+
+Codex and Gemini don't read `CLAUDE.md`, they read `AGENTS.md` and `GEMINI.md`. Instead of maintaining three copies, `.claude/` is the single source and a script generates the rest. It isn't copy and paste: Claude Code loads `.claude/rules/` automatically and the others don't, so the rules table is regenerated as *"before editing X, read Y"*. Copying it verbatim would be lying to them.
 
 ## Conclusion
 
@@ -272,7 +322,15 @@ My current stack:
 - **Format**: Markdown in local files
 - **Editor**: Obsidian (+ VSCode when I feel like it)
 - **Sync**: Home Nextcloud (but Obsidian Sync is equally valid)
-- **AI**: Claude Code for automation and improvement
+- **History**: git against a Forgejo at home, from a single computer
+- **AI**: Claude Code, with the same configuration replicated to Codex and Gemini
+
+About git: it doesn't replace Nextcloud, it does something Nextcloud can't. Nextcloud recovers files one at a time; git gives you back **the state before a whole operation**. When you ask an AI to rewrite 30 notes in one go, that difference matters.
+
+Two warnings from experience:
+
+- **Exclude `.git` from Nextcloud sync.** Otherwise Nextcloud syncs the repository itself while git is writing to it. In the desktop client: Settings → your account → ⋯ → Ignored Files Editor.
+- **Only one computer runs git.** With the working tree already synced by Nextcloud, two machines committing on the same files is asking for trouble.
 
 The important thing is that **my notes are mine**. Text files on my disk, that I can open with any tool, move anywhere, and that will still be readable in 50 years. Notion can't say the same.
 
