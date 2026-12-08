@@ -144,11 +144,11 @@ Comprueba que sincroniza ida y vuelta: crea una nota de prueba, espera a verla e
 Aquí viene el truco. Obsidian iOS no soporta "Open folder as vault" por restricciones del sistema. La solución es el plugin **Remotely Save**:
 
 1. Instala Obsidian en iOS
-2. **Crea un vault local** (lo llamo "Notas")
+2. **Crea un vault local** (lo llamo "Vault")
 3. Instala el plugin **Remotely Save** (Settings → Community Plugins)
 4. Configura WebDAV:
-   - Server: `https://nextcloud.tu-dominio/remote.php/dav/files/USUARIO/RUTA/AL/VAULT`
-   - User: `USUARIO`
+   - Server: `https://nextcloud.example.com/remote.php/dav/files/USER/VAULT_PATH`
+   - User: `USER`
    - Password: `<contraseña de aplicación>`
 5. Lanza sync manual cuando necesites
 
@@ -166,7 +166,7 @@ Obsidian guarda en `.obsidian/workspace.json` qué paneles y pestañas tienes ab
 
 Es estado de la interfaz de cada máquina, no contenido, así que no tiene sentido sincronizarlo:
 
-- **Escritorio, en cada ordenador con el cliente de Nextcloud**: Ajustes → Avanzado → **Editar archivos ignorados** → Añadir `RUTA/AL/VAULT/.obsidian/workspace.json` y `RUTA/AL/VAULT/.obsidian/workspace-mobile.json` → marca **Permitir eliminación** → Aceptar. `RUTA/AL/VAULT` es la ruta de la bóveda dentro de la carpeta que sincroniza Nextcloud; si la bóveda es la propia raíz de la sincronización, queda `.obsidian/workspace.json`. Por ejemplo, si Nextcloud sincroniza `~/Nextcloud` y la bóveda está en `~/Nextcloud/Documentos/Obsidian/MiVault`, el patrón es `Documentos/Obsidian/MiVault/.obsidian/workspace.json`. Va desde ahí porque el cliente compara cualquier patrón con `/` contra la raíz de la carpeta sincronizada, no contra la bóveda: `.obsidian/workspace.json` a secas no sirve si la bóveda está en una subcarpeta. Poner solo `workspace.json` también funciona, pero ignora cualquier fichero con ese nombre en todo lo sincronizado. El cliente recarga la lista sin reiniciar, y cada máquina conserva su propia disposición de paneles. Sabrás que funciona cuando muevas un panel en un ordenador y el otro ya no copie la disposición.
+- **Escritorio, en cada ordenador con el cliente de Nextcloud**: Ajustes → Avanzado → **Editar archivos ignorados** → Añadir `VAULT_PATH/.obsidian/workspace.json` y `VAULT_PATH/.obsidian/workspace-mobile.json` → marca **Permitir eliminación** → Aceptar. `VAULT_PATH` es la ruta de la bóveda dentro de la carpeta que sincroniza Nextcloud; si la bóveda es la propia raíz de la sincronización, queda `.obsidian/workspace.json`. Por ejemplo, si Nextcloud sincroniza `~/Nextcloud` y la bóveda está en `~/Nextcloud/Docs/Obsidian/Vault`, el patrón es `Docs/Obsidian/Vault/.obsidian/workspace.json`. Va desde ahí porque el cliente compara cualquier patrón con `/` contra la raíz de la carpeta sincronizada, no contra la bóveda: `.obsidian/workspace.json` a secas no sirve si la bóveda está en una subcarpeta. Poner solo `workspace.json` también funciona, pero ignora cualquier fichero con ese nombre en todo lo sincronizado. El cliente recarga la lista sin reiniciar, y cada máquina conserva su propia disposición de paneles. Sabrás que funciona cuando muevas un panel en un ordenador y el otro ya no copie la disposición.
 - **iOS con Remotely Save**: el filtro de exclusión usa expresiones regulares, no comodines. `^\.obsidian/workspace` cubre los dos ficheros.
 - **Si ya tienes una copia en conflicto**, resuélvela quedándote con la versión del servidor.
 - **Si guardas la bóveda en git**, añade `.obsidian/workspace*.json` al `.gitignore`.
@@ -192,7 +192,7 @@ Antes de crear 500 notas, **para y piensa**. Decide tu estructura de carpetas, n
 Un ejemplo de estructura:
 
 ```text
-Notas/
+Vault/
 ├── .obsidian/             # Config de Obsidian (no tocar)
 ├── .vscode/               # Si usas VSCode en paralelo
 ├── .claude/               # Si usas Claude Code
@@ -270,7 +270,7 @@ Si tienes acceso a Claude Code, Gemini CLI, Cursor, Copilot o similar, puedes ap
 ### Ejemplo con Claude Code
 
 ```bash
-cd ~/ruta/a/tu/vault
+cd ~/Nextcloud/Docs/Obsidian/Vault
 claude
 ```
 
@@ -286,7 +286,7 @@ Una vez dentro:
 Lo potente es **enseñarle tu sistema**. Todo vive en `.claude/`, que es lo único que edito a mano:
 
 ```text
-Notas/
+Vault/
 ├── .claude/
 │   ├── CLAUDE.md          # Instrucciones principales (~100 líneas)
 │   ├── rules/             # Reglas que se cargan SOLAS al tocar ciertos ficheros

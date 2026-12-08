@@ -144,11 +144,11 @@ Verify it syncs both ways: create a test note, wait to see it on another device,
 Here's the trick. Obsidian iOS doesn't support "Open folder as vault" due to system restrictions. The solution is the **Remotely Save** plugin:
 
 1. Install Obsidian on iOS
-2. **Create a local vault** (I call it "Notas")
+2. **Create a local vault** (I call it "Vault")
 3. Install the **Remotely Save** plugin (Settings → Community Plugins)
 4. Configure WebDAV:
-   - Server: `https://nextcloud.tu-dominio/remote.php/dav/files/USUARIO/RUTA/AL/VAULT`
-   - User: `USUARIO`
+   - Server: `https://nextcloud.example.com/remote.php/dav/files/USER/VAULT_PATH`
+   - User: `USER`
    - Password: `<application password>`
 5. Launch manual sync when needed
 
@@ -166,7 +166,7 @@ Obsidian stores which panes and tabs you have open in `.obsidian/workspace.json`
 
 It's per-machine interface state, not content, so there's no point in syncing it:
 
-- **Desktop, on every computer running the Nextcloud client**: Settings → Advanced → **Edit Ignored Files** → Add `RUTA/AL/VAULT/.obsidian/workspace.json` and `RUTA/AL/VAULT/.obsidian/workspace-mobile.json` → check **Allow Deletion** → OK. `RUTA/AL/VAULT` is the vault's path inside the folder Nextcloud syncs; if the vault is the sync root itself, it's just `.obsidian/workspace.json`. For example, if Nextcloud syncs `~/Nextcloud` and the vault lives in `~/Nextcloud/Documentos/Obsidian/MiVault`, the pattern is `Documentos/Obsidian/MiVault/.obsidian/workspace.json`. It starts there because the client matches any pattern containing `/` against the root of the synced folder, not the vault: a bare `.obsidian/workspace.json` won't do if the vault lives in a subfolder. Plain `workspace.json` also works, but it ignores every file with that name across everything you sync. The client reloads the list without a restart, and each machine keeps its own pane layout. You'll know it works when you move a pane on one computer and the other one no longer copies the layout.
+- **Desktop, on every computer running the Nextcloud client**: Settings → Advanced → **Edit Ignored Files** → Add `VAULT_PATH/.obsidian/workspace.json` and `VAULT_PATH/.obsidian/workspace-mobile.json` → check **Allow Deletion** → OK. `VAULT_PATH` is the vault's path inside the folder Nextcloud syncs; if the vault is the sync root itself, it's just `.obsidian/workspace.json`. For example, if Nextcloud syncs `~/Nextcloud` and the vault lives in `~/Nextcloud/Docs/Obsidian/Vault`, the pattern is `Docs/Obsidian/Vault/.obsidian/workspace.json`. It starts there because the client matches any pattern containing `/` against the root of the synced folder, not the vault: a bare `.obsidian/workspace.json` won't do if the vault lives in a subfolder. Plain `workspace.json` also works, but it ignores every file with that name across everything you sync. The client reloads the list without a restart, and each machine keeps its own pane layout. You'll know it works when you move a pane on one computer and the other one no longer copies the layout.
 - **iOS with Remotely Save**: the exclusion filter uses regular expressions, not wildcards. `^\.obsidian/workspace` covers both files.
 - **If you already have a conflicted copy**, resolve it by keeping the server version.
 - **If you keep the vault in git**, add `.obsidian/workspace*.json` to `.gitignore`.
@@ -192,7 +192,7 @@ Before creating 500 notes, **stop and think**. Decide your folder structure, nam
 An example structure:
 
 ```text
-Notas/
+Vault/
 ├── .obsidian/             # Obsidian config (don't touch)
 ├── .vscode/               # If you use VSCode in parallel
 ├── .claude/               # If you use Claude Code
@@ -263,7 +263,7 @@ If you have access to Claude Code, Gemini CLI, Cursor, Copilot or similar, you c
 ### Example with Claude Code
 
 ```bash
-cd ~/ruta/a/tu/vault
+cd ~/Nextcloud/Docs/Obsidian/Vault
 claude
 ```
 
@@ -279,7 +279,7 @@ Once inside:
 The powerful part is **teaching it your system**. Everything lives in `.claude/`, which is the only thing I edit by hand:
 
 ```text
-Notas/
+Vault/
 ├── .claude/
 │   ├── CLAUDE.md          # Main instructions (~100 lines)
 │   ├── rules/             # Rules loaded AUTOMATICALLY when certain files are touched
