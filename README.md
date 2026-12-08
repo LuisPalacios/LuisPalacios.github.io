@@ -21,18 +21,18 @@ cd LuisPalacios.github.io
 #    ⚠️  SIN ESTE PASO Hugo genera páginas en blanco
 git submodule update --init --recursive
 
-# 3. Arrancar el servidor local
+# 3. Arrancar el servidor local (puerto 4000, recomendado en macOS y Windows)
 cd src
-hugo server -D
+hugo server -D --port 4000
 
 # OPCIONAL. Si prefieres con limpieza total de la caché
-hugo server --disableFastRender --noHTTPCache --ignoreCache --cleanDestinationDir --logLevel debug
+hugo server -D --port 4000 --disableFastRender --noHTTPCache --ignoreCache --cleanDestinationDir --logLevel debug
 
 # NOTA: Si ves **páginas en blanco**, lo más probable es que falte el paso 2.
 # Verifica que `src/themes/PaperMod/` NO esté vacío.
 ```
 
-Abre <http://localhost:1313> en el navegador. Los cambios se recargan automáticamente.
+Abre <http://localhost:4000> en el navegador. Los cambios se recargan automáticamente.
 
 ---
 

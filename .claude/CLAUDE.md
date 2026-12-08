@@ -88,9 +88,13 @@ Personal technical blog at **[https://www.luispa.com](https://www.luispa.com)** 
 ## Commands
 
 ```bash
-cd src && hugo server -D              # Dev server with drafts
+cd src && hugo server -D --port 4000  # Dev server with drafts → http://localhost:4000
 hugo new posts/2025-12-25-slug.md     # New post from archetype
 ```
+
+- **Always use `--port 4000`** for `hugo server`, on macOS and Windows alike (it's Windows-compatible).
+- **Fresh clone**: run `git submodule update --init` first, or PaperMod is missing and the build renders blank pages.
+- **Install Hugo** with Scoop (`scoop install hugo-extended`), unpinned. Its version must match `HUGO_VERSION` in `.github/workflows/hugo.yaml`.
 
 ## Content Structure
 
