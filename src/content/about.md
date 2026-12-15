@@ -7,7 +7,7 @@ date: "2025-07-11"
 
 ¡Hola! soy **Luis** (en el sector "tech" me llaman LuisPa). Me defino como **aprendiz** de polímata, padre, tecnólogo, desarrollador de software y artista. Estuve años trabajando en corporaciones tecnológicas, ahora volcado en un par de startups y asesorando en proyectos.
 
-He pasado por muchas tecnologías, útimamente aprendiendo y pasándolo bien profundizando en la **ciberseguridad** e **inteligencia artificial**, mundos apasionantes e intrigantes.
+He pasado por muchas tecnologías, útimamente aprendiendo y pasándolo bien con la **ciberseguridad** e **inteligencia artificial**, mundos apasionantes e intrigantes.
 
 De niño soñaba con estudiar matemáticas o bellas artes y después de muchos años acabé fusionandolas, disfruto combinando ingeniería, arte y estrategia para crear sistemas útiles. Como aprendiz constante, en este blog verás una mezcla de rigor y creatividad. Espero que te gusten los **apuntes técnicos**, sobre sistemas operativos, domótica, redes, desarrollo de software e inteligencia artificial.
 
