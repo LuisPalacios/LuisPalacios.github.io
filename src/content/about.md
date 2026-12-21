@@ -5,7 +5,7 @@ date: "2025-07-11"
 
 <img src="/img/posts/about_luispa.jpg" alt="LuisPa" width="260px" style="float:left; padding-right:25px" />
 
-¡Hola! soy **LuisPa** (como me conocen en el sector "tech"). Me defino como **aprendiz** de polímata, padre, tecnólogo, desarrollador de software y artista. Estuve años trabajando en corporaciones tecnológicas, ahora volcado en un par de startups y asesorando en proyectos.
+¡Hola! soy **LuisPa** (como me conocen en el sector "tech"). Me defino como **aprendiz** de polímata, padre, tecnólogo, desarrollador de software y artista. Estuve años trabajando en corporaciones tecnológicas, ahora centrado en un par de startups y asesorando en proyectos.
 
 He pasado por muchas tecnologías, pero en los últimos años estoy volcado en la **ciberseguridad** e **IA agéntica**, mundos apasionantes e intrigantes.
 
