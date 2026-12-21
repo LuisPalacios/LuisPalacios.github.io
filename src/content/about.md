@@ -3,11 +3,11 @@ title: "Acerca de LuisPa"
 date: "2025-07-11"
 ---
 
-<img src="/img/posts/about_luispa.jpg" alt="LuisPa" width="330px" style="float:left; padding-right:25px" />
+<img src="/img/posts/about_luispa.jpg" alt="LuisPa" width="260px" style="float:left; padding-right:25px" />
 
-¡Hola! soy **Luis** (en el sector "tech" me llaman LuisPa). Me defino como **aprendiz** de polímata, padre, tecnólogo, desarrollador de software y artista. Estuve años trabajando en corporaciones tecnológicas, ahora volcado en un par de startups y asesorando en proyectos.
+¡Hola! soy **LuisPa** (como me conocen en el sector "tech"). Me defino como **aprendiz** de polímata, padre, tecnólogo, desarrollador de software y artista. Estuve años trabajando en corporaciones tecnológicas, ahora volcado en un par de startups y asesorando en proyectos.
 
-He pasado por muchas tecnologías, útimamente aprendiendo y pasándolo bien con la **ciberseguridad** e **inteligencia artificial**, mundos apasionantes e intrigantes.
+He pasado por muchas tecnologías, pero en los últimos años estoy volcado en la **ciberseguridad** e **IA agéntica**, mundos apasionantes e intrigantes.
 
 De niño soñaba con estudiar matemáticas o bellas artes y después de muchos años acabé fusionandolas, disfruto combinando ingeniería, arte y estrategia para crear sistemas útiles. Como aprendiz constante, en este blog verás una mezcla de rigor y creatividad. Espero que te gusten los **apuntes técnicos**, sobre sistemas operativos, domótica, redes, desarrollo de software e inteligencia artificial.
 
