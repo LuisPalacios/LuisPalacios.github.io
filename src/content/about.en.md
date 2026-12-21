@@ -13,8 +13,8 @@ As a child I dreamed of studying mathematics or fine arts, and after many years 
 
 About other facets and passions: [software development](https://github.com/LuisPalacios), my [drawings](https://www.instagram.com/luis.palacios.derqui), and my [professional background](https://www.linkedin.com/in/luis-palacios-derqui/).
 
-This blog started with [NibbleBlog](https://github.com/dignajar/nibbleblog) (discontinued), then I migrated to [WordPress](https://wordpress.org), later [Jekyll](http://jekyllrb.com), and now [Hugo](https://gohugo.io). It's hosted on [GitHub Pages](https://github.com/LuisPalacios/LuisPalacios.github.io/tree/gh-pages) under a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. All pages are in Markdown format. You can share it freely with attribution, as long as it's non-commercial and unmodified.
+This blog is hosted on [GitHub Pages](https://github.com/LuisPalacios/LuisPalacios.github.io/tree/gh-pages) under a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. All pages are in Markdown format. You can share it freely with attribution, as long as it's non-commercial and unmodified.
 
-Enjoy the content. Oh, I almost forgot — this site **uses no cookies**, of any kind.
+Enjoy the content, this site **uses no cookies**, of any kind.
 
 ---
