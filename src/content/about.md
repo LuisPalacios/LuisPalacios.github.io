@@ -13,8 +13,8 @@ De niño soñaba con estudiar matemáticas o bellas artes y después de muchos a
 
 Sobre otras facetas y pasiones, el [desarrollo de software](https://github.com/LuisPalacios), mis [dibus](https://www.instagram.com/luis.palacios.derqui) y mi trayectoria [profesional](https://www.linkedin.com/in/luis-palacios-derqui/).
 
-Este blog empezó con [NibbleBlog](https://github.com/dignajar/nibbleblog) (discontinuado), lo migré a [WordPress](https://wordpress.org), más tarde [Jekyll](http://jekyllrb.com), y ahora con [Hugo](https://gohugo.io). Lo tengo hospedado en [GitHub Pages](https://github.com/LuisPalacios/LuisPalacios.github.io/tree/gh-pages) bajo licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Todas las páginas estan en formato Markdown. Puedes compartirlo libremente con atribución, siempre que no haya fines comerciales ni modificaciones.
+Este blog está hospedado en [GitHub Pages](https://github.com/LuisPalacios/LuisPalacios.github.io/tree/gh-pages) bajo licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Todas las páginas estan en formato Markdown. Puedes compartirlo libremente con atribución, siempre que no haya fines comerciales ni modificaciones.
 
-Disfruta del contenido. Ah!, me olvidaba, este sitio **no usa cookies**, de ningún tipo. 🤗
+Disfruta del contenido, este sitio **no usa cookies**, de ningún tipo. 🤗
 
 <br/>
