@@ -5,7 +5,7 @@ date: "2025-07-11"
 
 <img src="/img/posts/about_luispa.jpg" alt="LuisPa" width="260px" style="float:left; padding-right:25px" />
 
-Hi! I'm **LuisPa** (nickname I'm known by in the tech world). I describe myself as an aspiring polymath, father, technologist, software developer, and artist. I spent years working at tech corporations and am now focused on a couple of startups and consulting on projects.
+Hi! I'm **LuisPa** (nickname I'm known by in the tech world). I describe myself as an aspiring polymath, father, technologist, software developer, and artist. I spent years working at tech corporations and am now dedicated to a couple of startups and project consulting.
 
 I've worked with many technologies, and in the last years I’m focus on **cybersecurity** and **agentic AI** — fascinating and intriguing worlds.
 
